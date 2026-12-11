@@ -86,4 +86,29 @@
 		WHERE student_attendance_id = #{studentAttendanceId}
 	</update>
 
+	<select id="notEnterCount" resultType="int">
+	SELECT 
+	COUNT(*)
+	FROM
+		t_student_attendance
+	WHERE
+		lms_User_id=#{lmsUserId}
+		AND
+		delete_flg=#{deleteFlg}
+		AND
+		training_date &lt;#{trainingDate}
+		AND
+		status!=1
+		AND
+		(
+		training_start_Time='' 
+		OR								
+		training_end_Time	=''								
+		OR
+		training_start_Time IS NULL
+		OR
+		training_end_Time IS NULL
+		)
+	</select>
+	
 </mapper>
