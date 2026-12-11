@@ -1,6 +1,7 @@
 package jp.co.sss.lms.service;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -334,4 +335,36 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
+	/**
+	 * 過去日の未入力チェック
+	 * @return 未入力日が0より大きい場合]:true,そうでない場合はfalseを戻す。
+	 * @throws ParseException
+	 */
+	public Boolean notEnterCheck() throws ParseException{
+		
+		//本日の日付を取得
+		Date today=new Date();
+		
+		//書式化文字列の宣言
+		SimpleDateFormat sdf=new SimpleDateFormat("yyyy年M月d日(E)");
+		
+		//Date型の日付をString型へ変換
+		sdf.format(today);
+		
+		//String型へ変換したDate型へ変換
+		sdf.parse(sdf.format(today));
+		
+		//引数情報の挿入
+		Integer lmsUserId=loginUserDto.getLmsUserId();
+		Short deleteFlg=Constants.DB_FLG_FALSE;
+		
+		//未入力件数の取得
+		Integer count = tStudentAttendanceMapper.notEnterCount(lmsUserId, today,
+				deleteFlg);
+		//件数が0より大きければtrue、そうでなければfalse
+		if(count>0) {
+			return true;
+		}
+			return false;
+	}
 }
