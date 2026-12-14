@@ -147,6 +147,39 @@ public class AttendanceUtil {
 		return hour;
 	}
 	
+	/**プルダウン用に時の選択マップを設定
+	 * 
+	 * @param timeString
+	 * @return 1時間刻みの時間(数値)マップ					
+
+	 */
+	public LinkedHashMap<Integer, String>getHourMap(String timeString) {
+		
+		LinkedHashMap<Integer,String>timeHour=new LinkedHashMap<>();
+	
+		timeHour.put(null, "");
+	
+		for(int i=0;i<24;i++) {
+			timeHour.put(i, String.format("%02d", i));
+		}
+		return timeHour;
+	}
+	/**プルダウン用に分の選択マップを設定
+	 * 
+	 * @param timeString
+	 * @return 1分刻みの分(数値)マップ					
+	 */
+	public LinkedHashMap<Integer, String>getMinuteMap(String timeString){
+	
+		LinkedHashMap<Integer,String>timeMinute=new LinkedHashMap<>();
+	
+		timeMinute.put(null, "");
+	
+		for(int i=0;i<60;i++) {
+			timeMinute.put(i, String.format("%02d", i));
+		}
+		return timeMinute;
+	}
 	/**
 	 * 出退勤時間を分(minute)に変換
 	 * @param timeString
