@@ -18,8 +18,16 @@ public class DailyAttendanceForm {
 	private String trainingDate;
 	/** 出勤時間 */
 	private String trainingStartTime;
+	/** 出勤時間(時) */
+	private Integer TrainingStartTimeHour;
+	/** 出勤時間(分)*/
+	private Integer TrainingStartTimeMinute;
 	/** 退勤時間 */
 	private String trainingEndTime;
+	/** 出勤時間(時) */
+	private Integer TrainingEndTimeHour;
+	/** 出勤時間(分)*/
+	private Integer TrainingEndTimeMinute;
 	/** 中抜け時間 */
 	private Integer blankTime;
 	/** 中抜け時間（画面表示用） */
