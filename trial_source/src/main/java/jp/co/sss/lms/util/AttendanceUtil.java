@@ -131,7 +131,37 @@ public class AttendanceUtil {
 		}
 		return map;
 	}
-
+	
+	/**
+	 * 出退勤時間を時(hour)に変換
+	 * @param timeString
+	 * @return int型の時(hour)
+	 */
+	public Integer getHour(String timeString) {
+		
+		if(timeString==null||timeString.isEmpty()) {
+			return null;
+		}
+		
+		int hour=Integer.parseInt(timeString.substring(0,2));
+		return hour;
+	}
+	
+	/**
+	 * 出退勤時間を分(minute)に変換
+	 * @param timeString
+	 * @return int型の分(minute)
+	 */
+	public Integer getMinute(String timeString) {
+		
+		if(timeString==null||timeString.isEmpty()) {
+			return null;
+		}
+		
+		int Minute=Integer.parseInt(timeString.substring(3));
+		return Minute;
+	}
+	
 	/**
 	 * 研修日の判定
 	 * 
