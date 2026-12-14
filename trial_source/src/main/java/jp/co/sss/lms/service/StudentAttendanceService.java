@@ -255,6 +255,7 @@ public class StudentAttendanceService {
 			attendanceForm.getAttendanceList().add(dailyAttendanceForm);
 		}
 
+		
 		return attendanceForm;
 	}
 
@@ -366,5 +367,36 @@ public class StudentAttendanceService {
 			return true;
 		}
 			return false;
+	}
+	
+	/**
+	 * //出退勤の時間と分を変換しFormへセット
+	 * @param attendanceForm
+	 */
+	public void formatConversion(AttendanceForm attendanceForm) {
+		for(DailyAttendanceForm list:attendanceForm.getAttendanceList()) {
+			
+			//出勤時間の時の情報を取得
+			Integer startHour=attendanceUtil.getHour(list.getTrainingStartTime());
+			//出勤時間の分の情報を取得
+			Integer startMinute=attendanceUtil.getMinute(list.getTrainingStartTime());
+			
+			//出勤時間の時・分ともに入力されていれば出勤時間に%02d:%02dの情報をセットする
+			if(startHour!=null&&startMinute!=null) {
+				String startTime = String.format("%02d:%02d", startHour, startMinute);
+				list.setTrainingStartTime(startTime);
+			}
+			
+			//退勤時間の時の情報を取得
+			Integer endHour=attendanceUtil.getHour(list.getTrainingStartTime());
+			//退勤時間の分の情報を取得
+			Integer endMinute=attendanceUtil.getMinute(list.getTrainingStartTime());
+			
+			//退勤時間の時・分ともに入力されていれば出勤時間に%02d:%02dの情報をセットする
+			if(endHour!=null&&endMinute!=null) {
+				String endTime = String.format("%02d:%02d", endHour, endMinute);
+				list.setTrainingEndTime(endTime);
+			}
+		}
 	}
 }
