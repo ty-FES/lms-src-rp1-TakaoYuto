@@ -228,7 +228,9 @@ public class StudentAttendanceService {
 			attendanceForm.setDispLeaveDate(
 					dateUtil.dateToString(loginUserDto.getLeaveDate(), "yyyy年M月d日"));
 		}
+		
 
+		
 		// 勤怠管理リストの件数分、日次の勤怠フォームに移し替え
 		for (AttendanceManagementDto attendanceManagementDto : attendanceManagementDtoList) {
 			DailyAttendanceForm dailyAttendanceForm = new DailyAttendanceForm();
@@ -236,9 +238,25 @@ public class StudentAttendanceService {
 					.setStudentAttendanceId(attendanceManagementDto.getStudentAttendanceId());
 			dailyAttendanceForm
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
+			
+			//出勤時間の移し替え
+			String startTimeString=attendanceManagementDto.getTrainingStartTime();
 			dailyAttendanceForm
-					.setTrainingStartTime(attendanceManagementDto.getTrainingStartTime());
-			dailyAttendanceForm.setTrainingEndTime(attendanceManagementDto.getTrainingEndTime());
+					.setTrainingStartTime(startTimeString);
+			dailyAttendanceForm
+					.setTrainingStartTimeHour(attendanceUtil.getHour(startTimeString));
+			dailyAttendanceForm
+					.setTrainingStartTimeMinute(attendanceUtil.getMinute(startTimeString));
+			
+			//退勤時間の移し替え
+			String endTimeString=attendanceManagementDto.getTrainingEndTime();
+			dailyAttendanceForm
+					.setTrainingEndTime(endTimeString);
+			dailyAttendanceForm
+					.setTrainingEndTimeHour(attendanceUtil.getHour(endTimeString));
+			dailyAttendanceForm
+					.setTrainingEndTimeMinute(attendanceUtil.getMinute(endTimeString));
+			
 			if (attendanceManagementDto.getBlankTime() != null) {
 				dailyAttendanceForm.setBlankTime(attendanceManagementDto.getBlankTime());
 				dailyAttendanceForm.setBlankTimeValue(String.valueOf(
@@ -254,9 +272,12 @@ public class StudentAttendanceService {
 
 			attendanceForm.getAttendanceList().add(dailyAttendanceForm);
 		}
-
 		
 		return attendanceForm;
+		
+		
+		
+		
 	}
 
 	/**
@@ -388,9 +409,9 @@ public class StudentAttendanceService {
 			}
 			
 			//退勤時間の時の情報を取得
-			Integer endHour=attendanceUtil.getHour(list.getTrainingStartTime());
+			Integer endHour=attendanceUtil.getHour(list.getTrainingEndTime());
 			//退勤時間の分の情報を取得
-			Integer endMinute=attendanceUtil.getMinute(list.getTrainingStartTime());
+			Integer endMinute=attendanceUtil.getMinute(list.getTrainingEndTime());
 			
 			//退勤時間の時・分ともに入力されていれば出勤時間に%02d:%02dの情報をセットする
 			if(endHour!=null&&endMinute!=null) {
