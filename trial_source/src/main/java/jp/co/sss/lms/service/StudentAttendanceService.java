@@ -402,9 +402,9 @@ public class StudentAttendanceService {
 		for(DailyAttendanceForm list:attendanceForm.getAttendanceList()) {
 			
 			//出勤時間の時の情報を取得
-			Integer startHour=attendanceUtil.getHour(list.getTrainingStartTime());
+			Integer startHour=list.getTrainingStartTimeHour();
 			//出勤時間の分の情報を取得
-			Integer startMinute=attendanceUtil.getMinute(list.getTrainingStartTime());
+			Integer startMinute=list.getTrainingStartTimeMinute();
 			
 			//出勤時間の時・分ともに入力されていれば出勤時間に%02d:%02dの情報をセットする
 			if(startHour!=null&&startMinute!=null) {
@@ -413,9 +413,9 @@ public class StudentAttendanceService {
 			}
 			
 			//退勤時間の時の情報を取得
-			Integer endHour=attendanceUtil.getHour(list.getTrainingEndTime());
+			Integer endHour=list.getTrainingEndTimeHour();
 			//退勤時間の分の情報を取得
-			Integer endMinute=attendanceUtil.getMinute(list.getTrainingEndTime());
+			Integer endMinute=list.getTrainingEndTimeMinute();
 			
 			//退勤時間の時・分ともに入力されていれば出勤時間に%02d:%02dの情報をセットする
 			if(endHour!=null&&endMinute!=null) {
