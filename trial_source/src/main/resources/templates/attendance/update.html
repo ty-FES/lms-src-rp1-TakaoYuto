@@ -47,16 +47,42 @@
 								</th:block>
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
-								<td class="w70">
-									<input type="text" th:name="|attendanceList[${stat.index}].trainingStartTime|"
-									th:value="${dailyAttendanceForm.trainingStartTime}" class="form-control" />
+								
+								<!-- 出勤時間-->
+								<td>
+									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+										<!-- 出勤（時） -->
+										<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control" style="width: 70px;">
+											 <option th:each="hourTime : ${attendanceForm.hourTimes}" th:value="${hourTime.key}" 
+											 	th:selected="${hourTime.key == dailyAttendanceForm.trainingStartTimeHour}">[[${hourTime.value}]]</option>
+    									</select>
+    									<span>:</span>
+    									<!-- 出勤（分） -->
+    									<select th:name="|attendanceList[${stat.index}].trainingStartTimeMinute|" class="form-control" style="width: 70px;">
+											<option th:each="minuteTime : ${attendanceForm.minuteTimes}"th:value="${minuteTime.key}"
+												th:selected="${minuteTime.key == dailyAttendanceForm.trainingStartTimeMinute}">[[${minuteTime.value}]]</option>
+										</select>
+									</div>
 								</td>
-								<td class="w70">
-									<input type="text" th:name="|attendanceList[${stat.index}].trainingEndTime|"
-									th:value="${dailyAttendanceForm.trainingEndTime}" class="form-control" />
+								<!-- 退勤時間-->
+								<td>
+									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+										<!-- 退勤（時） -->
+										<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control"style="width: 70px;">
+											<option th:each="hourTime : ${attendanceForm.hourTimes}" th:value="${hourTime.key}" th:inlne="text" class="form-control" 
+											th:selected="${hourTime.key == dailyAttendanceForm.trainingEndTimeHour}">[[${hourTime.value}]]</option>
+										</select>
+										<span>:</span>
+										<!-- 退勤（分） -->
+										<select th:name="|attendanceList[${stat.index}].trainingEndTimeMinute|" class="form-control"style="width: 70px;">
+											<option th:each="minuteTime : ${attendanceForm.minuteTimes}" th:value="${minuteTime.key}" th:inlne="text" class="form-control" 
+											th:selected="${minuteTime.key == dailyAttendanceForm.trainingEndTimeMinute}">[[${minuteTime.value}]]</option>
+										</select>
 								</td>
-								<td class="w80">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
+								<!-- 中抜け時間-->
+								<td>
+									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control"style="width: 100px;">
 										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
 											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
 									</select>
