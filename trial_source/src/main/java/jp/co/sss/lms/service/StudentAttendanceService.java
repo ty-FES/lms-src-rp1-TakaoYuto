@@ -219,6 +219,10 @@ public class StudentAttendanceService {
 		attendanceForm.setLmsUserId(loginUserDto.getLmsUserId());
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
+		//時間マップを取得
+		attendanceForm.setHourTimes(attendanceUtil.getHourMap());
+		//分マップを取得
+		attendanceForm.setMinuteTimes(attendanceUtil.getMinuteMap());
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 
 		// 途中退校している場合のみ設定
