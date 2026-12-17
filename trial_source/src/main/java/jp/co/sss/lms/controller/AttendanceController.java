@@ -46,7 +46,7 @@ public class AttendanceController {
 	@RequestMapping(path = "/detail", method = RequestMethod.GET)
 	public String index(Model model) throws ParseException {
 
-		// 受講生権限の場合、勤怠情報の未入力日があればtrueを受け取る:高尾宙翔-Task25
+		// 高尾宙翔-Task25:受講生権限の場合、勤怠情報の未入力日があればtrueを受け取る
 				boolean notEnterFlg = false;
 				
 				if(loginUserUtil.isStudent()) {
@@ -147,7 +147,7 @@ public class AttendanceController {
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
 		
-		//出勤／退勤時間をhh:mm形式に設定:高尾宙翔-Task26
+		//高尾宙翔-Task26:出勤／退勤時間をhh:mm形式に設定
 		studentAttendanceService.formatConversion(attendanceForm);
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);

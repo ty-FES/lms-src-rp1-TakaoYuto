@@ -13,7 +13,7 @@ import jp.co.sss.lms.mapper.MSectionMapper;
 /**
  * 勤怠管理のユーティリティクラス
  * 
- * @author 東京ITスクール
+ * @author 高尾宙翔
  */
 @Component
 public class AttendanceUtil {
@@ -134,6 +134,7 @@ public class AttendanceUtil {
 	
 	/**
 	 * 出退勤時間を時(hour)に変換
+	 * @author 高尾宙翔-Task26
 	 * @param timeString
 	 * @return int型の時(hour)
 	 */
@@ -148,6 +149,7 @@ public class AttendanceUtil {
 	}
 	/**
 	 * 出退勤時間を分(minute)に変換
+	 * @author 高尾宙翔-Task26
 	 * @param timeString
 	 * @return int型の分(minute)
 	 */
@@ -161,7 +163,7 @@ public class AttendanceUtil {
 		return Minute;
 	}
 	/**プルダウン用に時の選択マップを設定
-	 * 
+	 * @author 高尾宙翔-Task26
 	 * @param timeString
 	 * @return 1時間刻みの時間(数値)マップ					
 
@@ -178,7 +180,7 @@ public class AttendanceUtil {
 		return hourMap;
 	}
 	/**プルダウン用に分の選択マップを設定
-	 * 
+	 * @author 高尾宙翔-Task26
 	 * @param timeString
 	 * @return 1分刻みの分(数値)マップ					
 	 */
