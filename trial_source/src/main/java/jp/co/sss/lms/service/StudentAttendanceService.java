@@ -10,6 +10,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -435,24 +436,58 @@ public class StudentAttendanceService {
 	 * @param result
 	 */
 	public void updateInputCheck(AttendanceForm attendanceForm,BindingResult result) {
-		 
-		for(DailyAttendanceForm list:attendanceForm.getAttendanceList()) {
-			
-			if(list.getNote().length()>100) {
-				messageUtil.getMessage(Constants.VALID_KEY_MAXLENGTH,new String[]{"備考","100"});
+		List<DailyAttendanceForm> list = attendanceForm.getAttendanceList();
+		//listの件数分判定
+		for (int i = 0; i < list.size(); i++) {
+		    DailyAttendanceForm dailyForm = list.get(i);
+		    String error;
+		    //
+			if(dailyForm.getNote()!=null&&dailyForm.getNote().length()>100) {
+				error=messageUtil.getMessage(Constants.VALID_KEY_MAXLENGTH,new String[]{"備考","100"});
+				result.addError(new ObjectError("attendanceForm",error));
 			}
-			if((list.getTrainingStartTimeHour()!=null||list.getTrainingStartTimeMinute()==null)&&(list.getTrainingStartTimeHour()==null||list.getTrainingStartTimeMinute()!=null)) {
-				messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間"});
+			//
+			if((dailyForm.getTrainingStartTimeHour()!=null&&dailyForm.getTrainingStartTimeMinute()==null)||
+					(dailyForm.getTrainingStartTimeHour()==null&&dailyForm.getTrainingStartTimeMinute()!=null)) {
+				error=messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間"});
+				result.addError(new ObjectError("attendanceForm",error));
 			}
-			if((list.getTrainingEndTimeHour()!=null||list.getTrainingEndTimeHour()==null)&&(list.getTrainingEndTimeMinute()!=null||list.getTrainingEndTimeMinute()==null)) {
-				messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間"});
+			//
+			if((dailyForm.getTrainingEndTimeHour()!=null&&dailyForm.getTrainingEndTimeMinute()==null)||
+					(dailyForm.getTrainingEndTimeHour()==null&&dailyForm.getTrainingEndTimeMinute()!=null)) {
+				error=messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"退勤時間"});
+				result.addError(new ObjectError("attendanceForm",error));
 			}
-			if(list.getTrainingStartTime()==null&&list.getTrainingEndTime()!=null) {
-				messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_PUNCHINEMPTY);
+			//研修時間が入力されている条件式を格納
+			boolean hasTraningTime=(dailyForm.getTrainingStartTime()!=null&&dailyForm.getTrainingEndTime()!=null);
+			//
+			if(dailyForm.getTrainingStartTime()==null&&dailyForm.getTrainingEndTime()!=null) {
+				error=messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_PUNCHINEMPTY);
+				result.addError(new ObjectError("attendanceForm",error));
 			}
-			if(list.getTrainingStartTime()!=null&&list.getTrainingEndTime()!=null) {
-				int startTime=Integer.parseInt(list.getTrainingStartTime());
-				
+			//
+			if(hasTraningTime) {
+				int startTime=dailyForm.getTrainingStartTimeHour()*60+dailyForm.getTrainingStartTimeMinute();
+				int endTime=dailyForm.getTrainingEndTimeHour()*60+dailyForm.getTrainingEndTimeMinute();
+				if(startTime>endTime) {
+					error=messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_TRAININGTIMERANGE,new String[]{String.valueOf(i)});
+					result.addError(new ObjectError("attendanceForm",error));
+				}
+			}
+			//
+			if(dailyForm.getBlankTime()!=null&&(dailyForm.getTrainingStartTime()==null&&dailyForm.getTrainingEndTime()==null)) {
+				error=messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間","退勤時間"});
+				result.addError(new ObjectError("attendanceForm",error));
+			}
+			//中抜け時間が入力され、研修時間が入力されている場合
+			if(dailyForm.getBlankTime()!=null&&hasTraningTime) {
+				int startTime=dailyForm.getTrainingStartTimeHour()*60+dailyForm.getTrainingStartTimeMinute();
+				int endTime=dailyForm.getTrainingEndTimeHour()*60+dailyForm.getTrainingEndTimeMinute();
+				//中抜け時間が出退勤の差分から計算される最大受講時間よりも長い場合、エラーメッセージを設定
+				if(dailyForm.getBlankTime()>(endTime-startTime)) {
+					error=messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_BLANKTIMEERROR);
+					result.addError(new ObjectError("attendanceForm",error));
+				}
 			}
 		}
 	}
