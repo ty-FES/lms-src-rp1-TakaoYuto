@@ -20,7 +20,7 @@ import jp.co.sss.lms.util.LoginUserUtil;
 /**
  * 勤怠管理コントローラ
  * 
- * @author 東京ITスクール
+ * @author 高尾宙翔
  */
 @Controller
 @RequestMapping("/attendance")
@@ -36,6 +36,7 @@ public class AttendanceController {
 	/**
 	 * 勤怠管理画面 初期表示
 	 * 
+	 * @author 高尾宙翔-Task25
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
@@ -45,14 +46,15 @@ public class AttendanceController {
 	@RequestMapping(path = "/detail", method = RequestMethod.GET)
 	public String index(Model model) throws ParseException {
 
-		// 勤怠一覧の取得
-		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
-				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
-		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
-		// 受講生権限の場合、勤怠情報の未入力日があればtrueを受け取る
+		// 受講生権限の場合、勤怠情報の未入力日があればtrueを受け取る:高尾宙翔-Task25
 				boolean notEnterFlg = false;
+				
 				if(loginUserUtil.isStudent()) {
+
+					// 勤怠一覧の取得
+					List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
+							.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
+					model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
 					
 						if (studentAttendanceService.notEnterCheck()) {
 							notEnterFlg = true;
@@ -145,7 +147,7 @@ public class AttendanceController {
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
 		
-		//出勤／退勤時間をhh:mm形式に設定
+		//出勤／退勤時間をhh:mm形式に設定:高尾宙翔-Task26
 		studentAttendanceService.formatConversion(attendanceForm);
 		// 更新
 		String message = studentAttendanceService.update(attendanceForm);

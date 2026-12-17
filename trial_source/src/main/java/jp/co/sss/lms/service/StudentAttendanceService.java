@@ -9,6 +9,7 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -27,7 +28,7 @@ import jp.co.sss.lms.util.TrainingTime;
 /**
  * 勤怠情報（受講生入力）サービス
  * 
- * @author 東京ITスクール
+ * @author 高尾宙翔
  */
 @Service
 public class StudentAttendanceService {
@@ -219,10 +220,12 @@ public class StudentAttendanceService {
 		attendanceForm.setLmsUserId(loginUserDto.getLmsUserId());
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
-		//時間マップを取得
+		
+		//高尾宙翔-Task26:時間マップを取得
 		attendanceForm.setHourTimes(attendanceUtil.getHourMap());
-		//分マップを取得
+		//高尾宙翔-Task26:分マップを取得
 		attendanceForm.setMinuteTimes(attendanceUtil.getMinuteMap());
+		
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 
 		// 途中退校している場合のみ設定
@@ -243,7 +246,7 @@ public class StudentAttendanceService {
 			dailyAttendanceForm
 					.setTrainingDate(dateUtil.toString(attendanceManagementDto.getTrainingDate()));
 			
-			//出勤時間の移し替え
+			//高尾宙翔-Task26:出勤時間の移し替え
 			String startTimeString=attendanceManagementDto.getTrainingStartTime();
 			dailyAttendanceForm
 					.setTrainingStartTime(startTimeString);
@@ -252,7 +255,7 @@ public class StudentAttendanceService {
 			dailyAttendanceForm
 					.setTrainingStartTimeMinute(attendanceUtil.getMinute(startTimeString));
 			
-			//退勤時間の移し替え
+			//高尾宙翔-Task26:退勤時間の移し替え
 			String endTimeString=attendanceManagementDto.getTrainingEndTime();
 			dailyAttendanceForm
 					.setTrainingEndTime(endTimeString);
@@ -363,6 +366,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 過去日の未入力チェック
+	 * @author 高尾宙翔-Task25
 	 * @return 未入力日が0より大きい場合]:true,そうでない場合はfalseを戻す。
 	 * @throws ParseException
 	 */
@@ -396,6 +400,7 @@ public class StudentAttendanceService {
 	
 	/**
 	 * //出退勤の時間と分を変換しFormへセット
+	 * @author 高尾宙翔-Task25
 	 * @param attendanceForm
 	 */
 	public void formatConversion(AttendanceForm attendanceForm) {
@@ -421,6 +426,33 @@ public class StudentAttendanceService {
 			if(endHour!=null&&endMinute!=null) {
 				String endTime = String.format("%02d:%02d", endHour, endMinute);
 				list.setTrainingEndTime(endTime);
+			}
+		}
+	}
+	/**
+	 * @author 高尾宙翔-Task27
+	 * @param attendanceForm
+	 * @param result
+	 */
+	public void updateInputCheck(AttendanceForm attendanceForm,BindingResult result) {
+		 
+		for(DailyAttendanceForm list:attendanceForm.getAttendanceList()) {
+			
+			if(list.getNote().length()>100) {
+				messageUtil.getMessage(Constants.VALID_KEY_MAXLENGTH,new String[]{"備考","100"});
+			}
+			if((list.getTrainingStartTimeHour()!=null||list.getTrainingStartTimeMinute()==null)&&(list.getTrainingStartTimeHour()==null||list.getTrainingStartTimeMinute()!=null)) {
+				messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間"});
+			}
+			if((list.getTrainingEndTimeHour()!=null||list.getTrainingEndTimeHour()==null)&&(list.getTrainingEndTimeMinute()!=null||list.getTrainingEndTimeMinute()==null)) {
+				messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間"});
+			}
+			if(list.getTrainingStartTime()==null&&list.getTrainingEndTime()!=null) {
+				messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_PUNCHINEMPTY);
+			}
+			if(list.getTrainingStartTime()!=null&&list.getTrainingEndTime()!=null) {
+				int startTime=Integer.parseInt(list.getTrainingStartTime());
+				
 			}
 		}
 	}

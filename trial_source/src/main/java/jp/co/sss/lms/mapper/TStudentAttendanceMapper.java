@@ -12,7 +12,7 @@ import jp.co.sss.lms.entity.TStudentAttendance;
 /**
  * 勤怠情報（受講生入力）テーブルマッパー
  * 
- * @author 東京ITスクール
+ * @author 高尾宙翔
  */
 @Mapper
 public interface TStudentAttendanceMapper {
@@ -67,6 +67,7 @@ public interface TStudentAttendanceMapper {
 
 	/**
 	 * 未入力件数取得
+	 * @author 高尾宙翔-Task25
 	 * @param lmsUserId
 	 * @param trainingDate
 	 * @param deleteFlg
