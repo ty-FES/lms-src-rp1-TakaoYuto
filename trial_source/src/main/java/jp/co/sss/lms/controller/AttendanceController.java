@@ -14,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 import jp.co.sss.lms.util.LoginUserUtil;
 
@@ -28,6 +29,8 @@ public class AttendanceController {
 
 	@Autowired
 	private StudentAttendanceService studentAttendanceService;
+	@Autowired
+	private AttendanceUtil attendanceUtil;
 	@Autowired
 	private LoginUserDto loginUserDto;
 	@Autowired
@@ -149,7 +152,18 @@ public class AttendanceController {
 		
 		//高尾宙翔-Task26:出勤／退勤時間をhh:mm形式に設定
 		studentAttendanceService.formatConversion(attendanceForm);
-		// 更新
+		//Serviceを呼び出してバリデーションを付与
+		studentAttendanceService.updateInputCheck(attendanceForm, result);
+		if(result.hasErrors()) {
+			//中抜けマップを取得
+			attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+			//時マップを取得
+			attendanceForm.setHourTimes(attendanceUtil.getHourMap());
+			//分マップを取得
+			attendanceForm.setMinuteTimes(attendanceUtil.getMinuteMap());			
+			return "attendance/update";
+		}
+		// エラーがない場合、更新を実行
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
 		// 一覧の再取得
