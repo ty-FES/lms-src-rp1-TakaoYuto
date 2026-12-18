@@ -380,10 +380,10 @@ public class StudentAttendanceService {
 		SimpleDateFormat sdf=new SimpleDateFormat("yyyy年M月d日(E)");
 		
 		//Date型の日付をString型へ変換
-		sdf.format(today);
+		String str=sdf.format(today);
 		
 		//String型へ変換したDate型へ変換
-		sdf.parse(sdf.format(today));
+		today=sdf.parse(sdf.format(str));
 		
 		//引数情報の挿入
 		Integer lmsUserId=loginUserDto.getLmsUserId();
@@ -393,15 +393,12 @@ public class StudentAttendanceService {
 		Integer count = tStudentAttendanceMapper.notEnterCount(lmsUserId, today,
 				deleteFlg);
 		//件数が0より大きければtrue、そうでなければfalse
-		if(count>0) {
-			return true;
-		}
-			return false;
+		return count>0;
 	}
 	
 	/**
 	 * //出退勤の時間と分を変換しFormへセット
-	 * @author 高尾宙翔-Task25
+	 * @author 高尾宙翔-Task26
 	 * @param attendanceForm
 	 */
 	public void formatConversion(AttendanceForm attendanceForm) {
