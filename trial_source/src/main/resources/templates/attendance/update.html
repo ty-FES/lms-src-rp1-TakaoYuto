@@ -20,8 +20,14 @@
 
 	<div class="row">
 		<div class="bs-component col-sm-12">
-
-			<form th:action="@{/attendance/update}" method="post">
+			
+			<form th:action="@{/attendance/update}" th:object="${attendanceForm}" method="post">
+				<!--高尾宙翔:Task.27-->
+				<ul>
+					<li th:each="error:${#fields.detailedErrors()}">
+						<span style="color: red;"th:text="${error.message}"></span>
+					</li>
+				</ul>
 				<table class="table table-hover dataTable no-footer">
 					<thead>
 						<tr>
@@ -35,7 +41,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						<th:block th:each="dailyAttendanceForm, stat : *{attendanceForm.attendanceList}">
+						<th:block th:each="dailyAttendanceForm, stat : *{attendanceList}">
 							<tr>
 								<th:block>
 									<input type="hidden" th:name="|attendanceList[${stat.index}].isToday|" th:value="${dailyAttendanceForm.isToday}" />
@@ -48,48 +54,60 @@
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
 								
-								<!-- 高尾宙翔-Task26:出勤時間の入力方法変更-->
+								 <!--高尾宙翔-Task26:出勤時間の入力方法変更-->
 								<td>
 									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-										<!-- 出勤（時） -->
-										<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control" style="width: 70px;">
+										 <!--出勤（時)-->
+										<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control" style="width: 70px;"
+										th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].trainingStartTimeHour') 
+										or #fields.hasErrors('attendanceList[' + stat.index + '].trainingStartTime')}? 'errorInput'">
+
 											 <option th:each="hourTime : ${attendanceForm.hourTimes}" th:value="${hourTime.key}" 
 											 	th:selected="${hourTime.key == dailyAttendanceForm.trainingStartTimeHour}">[[${hourTime.value}]]</option>
     									</select>
     									<span>:</span>
-    									<!-- 出勤（分） -->
-    									<select th:name="|attendanceList[${stat.index}].trainingStartTimeMinute|" class="form-control" style="width: 70px;">
+    									 <!--出勤(分)--> 
+    									<select th:name="|attendanceList[${stat.index}].trainingStartTimeMinute|" class="form-control" style="width: 70px;"
+    									th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].trainingStartTimeMinute') 
+    									or #fields.hasErrors('attendanceList[' + stat.index + '].trainingStartTime')}? 'errorInput'">
 											<option th:each="minuteTime : ${attendanceForm.minuteTimes}"th:value="${minuteTime.key}"
 												th:selected="${minuteTime.key == dailyAttendanceForm.trainingStartTimeMinute}">[[${minuteTime.value}]]</option>
 										</select>
 									</div>
 								</td>
-								<!-- 高尾宙翔-Task26:退勤時間の入力方法変更-->
+								 <!--高尾宙翔-Task26:退勤時間の入力方法変更-->
 								<td>
 									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-										<!-- 退勤（時） -->
-										<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control"style="width: 70px;">
+										 <!--退勤(時)--> 
+										<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control"style="width: 70px;"
+										th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].trainingEndTimeHour') 
+										or #fields.hasErrors('attendanceList[' + stat.index + '].trainingEndTime')}? 'errorInput'">
 											<option th:each="hourTime : ${attendanceForm.hourTimes}" th:value="${hourTime.key}" th:inlne="text" class="form-control" 
 											th:selected="${hourTime.key == dailyAttendanceForm.trainingEndTimeHour}">[[${hourTime.value}]]</option>
 										</select>
 										<span>:</span>
-										<!-- 退勤（分） -->
-										<select th:name="|attendanceList[${stat.index}].trainingEndTimeMinute|" class="form-control"style="width: 70px;">
+										 <!--退勤(分)-->
+										<select th:name="|attendanceList[${stat.index}].trainingEndTimeMinute|" class="form-control"style="width: 70px;"
+										th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].trainingEndTimeMinute') 
+										or #fields.hasErrors('attendanceList[' + stat.index + '].trainingEndTime')}  ? 'errorInput'">
 											<option th:each="minuteTime : ${attendanceForm.minuteTimes}" th:value="${minuteTime.key}" th:inlne="text" class="form-control" 
 											th:selected="${minuteTime.key == dailyAttendanceForm.trainingEndTimeMinute}">[[${minuteTime.value}]]</option>
 										</select>
 								</td>
-								<!-- 中抜け時間-->
+								 <!--中抜け時間-->
 								<td>
 									<div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control"style="width: 100px;">
+									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control"style="width: 100px;"
+									th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].blankTime')} ? errorInput">
 										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inlne="text" class="form-control" 
 											th:selected="${blankTime.key == dailyAttendanceForm.blankTime}">[[${blankTime.value}]]</option>
 									</select>
 								</td>
 								<td class="w70">[[${dailyAttendanceForm.statusDispName}]]</td>
+								<!--備考-->
 								<td class="w240">
-									<input type="text" th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control"></input>
+									<input type="text"th:errorclass="errorInput"
+									 th:name="|attendanceList[${stat.index}].note|" th:value="${dailyAttendanceForm.note}" class="form-control"th:classappend="${#fields.hasErrors('attendanceList[' + stat.index + '].note')} ? 'errorInput'"></input>
 								</td>
 							</tr>
 						</th:block>
@@ -103,12 +121,34 @@
 					<th:block th:if="${session.loginUserDto.role != '0001'}">
 						<input type="submit" value="戻る" name="indexCompany" class="btn btn-default" />
 					</th:block>
-					<input type="submit" value="更新" name="complete" class="btn btn-info" />
+					<input type="submit" id= "updateBtn"value="更新" name="complete" class="btn btn-info" />
 				</div>
 
 			</form>
 		</div>
 	</div>
-
+	
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			clickBtn()
+        });
+        
+        function clickBtn(){
+			 // ボタンのid要素を取得
+    const updateBtn = document.getElementById('updateBtn');
+    
+    if (updateBtn) {
+        updateBtn.addEventListener('click', function(event) {
+			// 確認ダイアログを表示
+			 const isConfirmed = confirm('更新します。よろしいですか？');
+            if (!isConfirmed) {
+				
+                // フォームの送信処理をキャンセル
+                event.preventDefault();
+            	}
+    		});
+    	}
+    }
+	</script>
 </body>
 </html>
