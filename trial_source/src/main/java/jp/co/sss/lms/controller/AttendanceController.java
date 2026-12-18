@@ -39,7 +39,6 @@ public class AttendanceController {
 	/**
 	 * 勤怠管理画面 初期表示
 	 * 
-	 * @author 高尾宙翔-Task25
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
