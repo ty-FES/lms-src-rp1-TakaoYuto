@@ -477,7 +477,8 @@ public class StudentAttendanceService {
 			//出勤時刻の入力なし、退勤時刻の入力がありの場合、エラーメッセージを設定
 			if(isStartEmpty&&hasEndTime) {
 				error=messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_PUNCHINEMPTY);
-				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTime",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeHour",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeMinute",error));
 			}
 			
 
@@ -488,14 +489,21 @@ public class StudentAttendanceService {
 				//出勤時刻が退勤時刻より大きい場合、エラーメッセージを設定
 				if(startTime>endTime) {
 					error=messageUtil.getMessage(Constants.VALID_KEY_ATTENDANCE_TRAININGTIMERANGE,new String[]{String.valueOf(i)});
-					result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTime",error));
+					result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeHour",error));
+					result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeMinute",error));
+					result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTimeHour",error));
+					result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTimeMinute",error));
 				}
 			}
 			
 			//出退勤の時間が未入力かつ、中抜け時間の入力がある場合、エラーメッセージを設定
-			if((isStartEmpty&&isEndEmpty)&&dailyForm.getBlankTime()!=null) {
-				error=messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間","退勤時間"});
+			if(dailyForm.getBlankTime()!=null&&(isStartEmpty&&isEndEmpty)) {
+				error=messageUtil.getMessage(Constants.INPUT_INVALID,new String[]{"出勤時間・退勤時間"});
 				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].blankTime",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeHour",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingStartTimeMinute",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTimeHour",error));
+				result.addError(new FieldError(result.getObjectName(), "attendanceList[" + i + "].trainingEndTimeMinute",error));
 			}
 			
 			//中抜け時間が入力され、研修時間が入力されている場合
