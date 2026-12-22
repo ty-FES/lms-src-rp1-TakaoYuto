@@ -22,7 +22,7 @@
 		<div class="bs-component col-sm-12">
 			
 			<form th:action="@{/attendance/update}" th:object="${attendanceForm}" method="post">
-				<!--高尾宙翔:Task.27-->
+				<!--高尾宙翔:Task.27:-->
 				<ul>
 					<li th:each="error:${#sets.toSet(#fields.allErrors())}"
 					>
@@ -35,6 +35,7 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w300">コース内容</th>
+							<th class="w60"></th>
 							<th class="w70">出勤</th>
 							<th class="w70">退勤</th>
 							<th class="w80">中抜け時間</th>
@@ -55,6 +56,9 @@
 								</th:block>
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w300">[[${dailyAttendanceForm.sectionName}]]</td>
+								<!--高尾宙翔-Task28:定時ボタン押下時に時刻を自動反映-->
+								<td class="w60"><input type="button" th:id="|regularBtn_${stat.index}|" th:data-index="${stat.index}"class="btn btn-success" value="定時">
+								</td>
 								
 								 <!--高尾宙翔-Task26:出勤時間の入力方法変更-->
 								<td>
@@ -126,7 +130,8 @@
 		</div>
 	</div>
 	
-	<script>
+	<!--高尾宙翔-Task27:更新確認ダイアログ表示-->
+	<script th:inline="javascript">
 		document.addEventListener('DOMContentLoaded', function() {
 			clickBtn()
         });
@@ -146,6 +151,49 @@
             	}
     		});
     	}
+    }
+	</script>
+	
+	<!--高尾宙翔-Task28:定時ボタン押下時に時刻を自動反映-->
+	<script th:inline="javascript">
+		document.addEventListener('DOMContentLoaded', function() {
+			clickRgBtn()
+        });
+        
+        function clickRgBtn(){
+			 // ボタンのid要素を取得
+    		const regularBtns = document.querySelectorAll('input[id^="regularBtn_"]');
+    		//定時出勤時刻を初期化
+   			const regularStartTimeHour='9'
+   			const regularStartTimeMinute='0'
+    
+    		//定時退勤時刻を初期化
+    		const regularEndTimeHour='18'
+    		const regularEndTimeMinute='0'
+    		
+    		//取得した要素を取り出す
+        	regularBtns.forEach(btn=>{
+					btn.addEventListener('click', function() {
+						
+						//id内のタグから対象の要素番号を取得
+						const index=btn.dataset.index;
+						
+						//定時時刻を設定する対象を定義
+						const regularStartBtnHourInput = document.getElementById(`attendanceList${index}.trainingStartTimeHour`);
+						const regularStartBtnMinuteInput = document.getElementById(`attendanceList${index}.trainingStartTimeMinute`);
+						const regularEndBtnHourInput = document.getElementById(`attendanceList${index}.trainingEndTimeHour`);
+						const regularEndBtnMinuteInput = document.getElementById(`attendanceList${index}.trainingEndTimeMinute`);
+				
+						console.log("ボタン押下を確認")
+						
+						//各フィールドへ定時時刻を設定
+						regularStartBtnHourInput.value=regularStartTimeHour
+						regularStartBtnMinuteInput.value=regularStartTimeMinute
+						regularEndBtnHourInput.value=regularEndTimeHour
+						regularEndBtnMinuteInput.value=regularEndTimeMinute
+				
+    		});
+    	});	
     }
 	</script>
 </body>
